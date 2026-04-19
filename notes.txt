@@ -1,0 +1,32 @@
+try:
+
+    note1 = input("Enter your first note: ")
+
+    with open("notes.txt", "w") as file:
+        file.write(note1 + "\n")
+
+    print("\nNote saved successfully!\n")
+
+
+    with open("notes.txt", "r") as file:
+        content = file.read()
+        print("Current file content:")
+        print(content)
+
+    note2 = input("\nEnter another note to append: ")
+
+    with open("notes.txt", "a") as file:
+        file.write(note2 + "\n")
+
+    print("\nNote appended successfully!\n")
+
+
+    with open("notes.txt", "r") as file:
+        updated_content = file.read()
+        print("Updated file content:")
+        print(updated_content)
+
+except FileNotFoundError:
+    print("Error: The file was not found.")
+except Exception as e:
+    print("An error occurred:", e)
